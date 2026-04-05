@@ -1,0 +1,466 @@
+{
+	"info": {
+		"_postman_id": "ba3944cb-dd76-41a2-a4f8-162a9662cdcc",
+		"name": "tp graphql",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26554647"
+	},
+	"item": [
+		{
+			"name": "tous les tasks",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"query\": \"{ tasks { id title description completed duration } }\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "cache-control",
+							"value": "no-store"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "687"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2af-ekoLcesJsn+1DZ4MMICgsBN0/aE\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Apr 2026 16:04:12 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"tasks\": [\n            {\n                \"id\": \"1\",\n                \"title\": \"Développement Front-end pour Site E-commerce\",\n                \"description\": \"Créer une interface utilisateur réactive en utilisant React et Reduxpour un site e-commerce.\",\n                \"completed\": false,\n                \"duration\": null\n            },\n            {\n                \"id\": \"2\",\n                \"title\": \"Développement Back-end pour Authentification Utilisateur\",\n                \"description\": \"Implémenter un système d'authentification et d'autorisation pour une application web en utilisant Node.js, Express, et Passport.js\",\n                \"completed\": false,\n                \"duration\": null\n            },\n            {\n                \"id\": \"3\",\n                \"title\": \"Tests et Assurance Qualité pour Application Web\",\n                \"description\": \"Développer et exécuter des plans de test et des cas de test complets.\",\n                \"completed\": false,\n                \"duration\": null\n            }\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "addtask",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"query\": \"mutation { addTask(title: \\\"Nouvelle tâche\\\", description: \\\"Description\\\", completed: false, duration: 5) { id title description completed duration } }\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "cache-control",
+							"value": "no-store"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "117"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"75-HSUD0J57p+UGFDs/iMj7l2dEdeQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Apr 2026 16:04:45 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"addTask\": {\n            \"id\": \"4\",\n            \"title\": \"Nouvelle tâche\",\n            \"description\": \"Description\",\n            \"completed\": false,\n            \"duration\": 5\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "markcomplite",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"query\": \"mutation { completeTask(id: \\\"1\\\") { id title completed } }\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "cache-control",
+							"value": "no-store"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "110"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"6e-zO4HSBRudm8Mvx0h96Msh4ed1tY\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Apr 2026 16:05:37 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"completeTask\": {\n            \"id\": \"1\",\n            \"title\": \"Développement Front-end pour Site E-commerce\",\n            \"completed\": true\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "changerdesc",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"query\": \"mutation { changeDescription(id: \\\"2\\\", description: \\\"Nouvelle description\\\") { id title description } }\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "cache-control",
+							"value": "no-store"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "147"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"93-UYRDgQMO2hO5QUpcu0Jmj8oJ+RY\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Apr 2026 16:06:12 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"changeDescription\": {\n            \"id\": \"2\",\n            \"title\": \"Développement Back-end pour Authentification Utilisateur\",\n            \"description\": \"Nouvelle description\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "deletetask",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"query\": \"mutation { deleteTask(id: \\\"3\\\") { id title } }\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "cache-control",
+							"value": "no-store"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "94"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"5e-jZqpALvaw5adqWKELJ1Jx+3X7is\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Apr 2026 16:06:39 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"deleteTask\": {\n            \"id\": \"3\",\n            \"title\": \"Tests et Assurance Qualité pour Application Web\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "tous lestasks",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"query\": \"{ tasks { id title description completed duration } }\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "cache-control",
+							"value": "no-store"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "478"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"1de-Kj4ufwGjli3D2vBPO6nuo33cH/4\""
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Apr 2026 16:07:55 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"tasks\": [\n            {\n                \"id\": \"1\",\n                \"title\": \"Développement Front-end pour Site E-commerce\",\n                \"description\": \"Créer une interface utilisateur réactive en utilisant React et Reduxpour un site e-commerce.\",\n                \"completed\": true,\n                \"duration\": null\n            },\n            {\n                \"id\": \"2\",\n                \"title\": \"Développement Back-end pour Authentification Utilisateur\",\n                \"description\": \"Nouvelle description\",\n                \"completed\": false,\n                \"duration\": null\n            },\n            {\n                \"id\": \"4\",\n                \"title\": \"Nouvelle tâche\",\n                \"description\": \"Description\",\n                \"completed\": false,\n                \"duration\": 5\n            }\n        ]\n    }\n}"
+				}
+			]
+		}
+	]
+}
